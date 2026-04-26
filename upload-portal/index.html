@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Payment Proof</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="logo">💳</div>
+      <h1>Submit Payment Proof</h1>
+      <p class="subtitle">Upload your payment screenshot to confirm your transaction. The file is accepted in seconds; AI verification then runs on the server so you do not have to wait on one long request—you can keep this page open until you see confirmation.</p>
+
+      <div id="amount-display" class="amount-box" style="display:none">
+        Expected Amount: <strong id="amount-value"></strong>
+      </div>
+
+      <form id="upload-form" novalidate>
+        <div class="upload-area" id="upload-area">
+          <input
+            type="file"
+            id="screenshot"
+            name="screenshot"
+            accept="image/*"
+            required
+            style="display:none"
+          />
+          <div id="preview-container" style="display:none">
+            <img id="preview-img" alt="Preview" />
+            <button type="button" id="remove-btn" class="remove-btn">✕ Remove</button>
+          </div>
+          <div id="placeholder">
+            <span class="upload-icon">📷</span>
+            <p>Tap to select screenshot</p>
+            <p class="hint">JPEG or PNG, max 10MB</p>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary" disabled>
+          Upload Screenshot
+        </button>
+        <p id="upload-status" class="upload-status" style="display:none" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="success-msg" class="success-msg" style="display:none">
+        <div class="success-icon">✅</div>
+        <h2>Submitted Successfully</h2>
+        <p id="success-sub">Your payment screenshot has been received.</p>
+        <p>Reference: <strong id="ref-id"></strong></p>
+      </div>
+
+      <div id="error-msg" class="error-msg" style="display:none"></div>
+    </div>
+  </div>
+  <script src="upload.js"></script>
+</body>
+</html>

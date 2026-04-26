@@ -90,6 +90,45 @@ flowchart LR
 
 ---
 
+### Upload lifecycle sequence (async path)
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as User Browser (Upload Portal)
+  participant A as API (/api/upload)
+  participant DB as MongoDB
+  participant G as Gemini API
+  participant P as Poll API (/api/upload/status/:id)
+  participant D as Admin Dashboard
+
+  U->>A: POST screenshot (+ optional ref, expected amount)
+  A->>A: Validate file + compute MD5
+  A->>DB: Check existing image_hash
+  alt Exact duplicate image
+    A->>DB: Create fraud row (is_duplicate=true)
+    A-->>U: 200 final result (async=false)
+  else Normal async flow
+    A->>DB: Create row status=processing
+    A-->>U: 202 accepted + poll_url
+    A->>G: Analyze image (background)
+    G-->>A: Extracted fields + fraud signals
+    A->>A: Reconcile model output + run fraud/risk rules
+    A->>DB: Update row (completed/fraud/error)
+    loop Every ~2s until done
+      U->>P: GET status by submission_id
+      P->>DB: Read latest row
+      P-->>U: done/status/message/risk
+    end
+  end
+
+  D->>DB: Read submissions/stats for review UI
+```
+
+This is the default production behavior: uploads return quickly, heavy analysis runs in the background, and clients poll for completion.
+
+---
+
 ### A. Main pipeline: `POST /api/upload`
 
 **Route:** `POST /api/upload` (see `backend/src/routes/upload.js` → `uploadController.processUpload`).

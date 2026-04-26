@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply font-sans text-slate-800 antialiased bg-slate-100/90;
+    background-image:
+      radial-gradient(ellipse 120% 80% at 100% -20%, rgb(20 184 166 / 0.08), transparent 50%),
+      radial-gradient(ellipse 80% 60% at 0% 100%, rgb(99 102 241 / 0.06), transparent 45%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
