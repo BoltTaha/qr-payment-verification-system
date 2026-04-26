@@ -13,7 +13,6 @@ Users scan a QR code, upload payment proof, and the backend runs a fraud-aware e
 - Reverse proxy: **Nginx** (`/upload`, `/admin`, `/api`, `/uploads`)
 - Async upload flow: **202 accepted** + client polling (`/api/upload/status/:submission_id`)
 - Admin dashboard: auto-refreshes every few seconds (no manual refresh needed)
-- Public routes currently tested: `http://3.6.39.17/upload/`, `http://3.6.39.17/admin/`
 
 
 ### End-to-End Flow
