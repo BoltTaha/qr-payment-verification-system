@@ -315,7 +315,7 @@ payment-verification-system/
 │   ├── vite.config.js
 │   └── package.json
 ├── CURSOR_BUILD_PROMPT.md
-└── task.txt
+└── README.md
 ```
 
 ---
@@ -512,5 +512,37 @@ If using Gemini + mobile upload, **HTTPS is mandatory**.
 ## License
 
 Private/internal project (add your preferred license before public release).
-# qr-payment-verification-system
-# qr-payment-verification-system
+
+---
+
+## GitHub Readiness Checklist
+
+Before sharing this repository publicly:
+
+1. Rotate any keys or DB credentials that were ever stored locally.
+2. Keep `backend/.env` out of Git (already ignored by `.gitignore`).
+3. Remove local credential helper files (for example `id-pass.txt`) and keep them out of Git.
+4. Verify no production secrets appear in commit history.
+5. Add a license file (`MIT`, `Apache-2.0`, etc.) before making the repo public.
+6. Replace hardcoded public IPs in docs with your final domain if available.
+
+Helpful checks:
+
+```bash
+# scan tracked files for common secret patterns
+git grep -nE 'API_KEY|SECRET|TOKEN|PASSWORD|mongodb\+srv://|AIza'
+
+# inspect tracked files before pushing
+git status
+git diff --cached --name-only
+```
+
+## Contributing
+
+For internal team use, open an issue with:
+- problem summary
+- steps to reproduce
+- expected behavior
+- logs or screenshots
+
+For feature changes, include tests under `backend/tests` where relevant.
