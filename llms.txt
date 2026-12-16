@@ -1,0 +1,15 @@
+# QR Payment Verification
+
+> Full-stack payment screenshot review with structured extraction, duplicate checks, risk signals and an admin review dashboard.
+
+The README describes the workflow. Confirming real settlement requires a payment provider source of truth.
+
+## Project sources
+- [Repository README](https://github.com/BoltTaha/qr-payment-verification-system#readme)
+- [Portfolio case study](https://muhammadtaha.app/projects/qr-payment-verification)
+
+## Author and portfolio
+- [Muhammad Taha (BoltTaha)](https://github.com/BoltTaha): Computer Vision & Video Intelligence Engineer.
+- [Portfolio and professional links](https://muhammadtaha.app/)
+- [Portfolio text index](https://muhammadtaha.app/llms.txt)
+- [Public repository index](https://github.com/BoltTaha/BoltTaha/blob/main/llms.txt)
